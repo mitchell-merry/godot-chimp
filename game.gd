@@ -16,7 +16,7 @@ var button_hidden = preload("res://button_hidden.tres")
 var button_misclicked = preload("res://button_misclicked.tres")
 var button_showing = preload("res://button_showing.tres")
 
-var all_buttons: Array[Button] = []
+var all_buttons: Array[ChimpButton] = []
 var next_button = 1
 
 var total_time: float = 0
@@ -53,7 +53,12 @@ func button_pressed(button_pressed: ChimpButton, value: int):
 	
 	if value != next_button:
 		button_pressed.theme = button_misclicked
-		button_pressed.text = str(button_pressed.value)
+		button_pressed.show_value()
+			
+		for button in all_buttons:
+			if not button.clicked:
+				button.show_value()
+			
 		game_over()
 		return
 		
@@ -99,15 +104,17 @@ func init_game() -> void:
 		var row = row_scene.instantiate()
 		board_node.add_child(row)
 		for x in width:
-			var button: Button = button_scene.instantiate()
+			var button: ChimpButton = button_scene.instantiate()
+			
 			var num = board[y][x]
+			button.value = num
 			
 			if num > 0:
-				button.text = str(num) if num > 0 else ""
+				button.theme = button_showing
+				button.show_value()
 			else:
 				button.theme = button_hidden
 			
-			button.value = num
 			row.add_child(button)
 			all_buttons.push_back(button)
 			button.connect("button_down", func(): button_pressed(button, num))
