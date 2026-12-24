@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c5ublbo4bs8ks"]
+
+[ext_resource type="Theme" uid="uid://cmoppybk3it7x" path="res://button_showing.tres" id="1_2ma07"]
+[ext_resource type="Script" uid="uid://ifmdbr65tj81" path="res://button.gd" id="1_wpxsn"]
+
+[node name="ChimpButton" type="Button" unique_id=2083751079]
+propagate_maximum_size = true
+clip_contents = true
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_2ma07")
+script = ExtResource("1_wpxsn")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]

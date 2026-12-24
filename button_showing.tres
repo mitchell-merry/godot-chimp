@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://cmoppybk3it7x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sw3f"]
+bg_color = Color(0.24313726, 0.74509805, 0.6392157, 1)
+border_color = Color(0.3529412, 0.6509804, 0.9137255, 1)
+
+[resource]
+Button/colors/font_color = Color(0.1254902, 0.14117648, 0.12941177, 1)
+Button/styles/normal = SubResource("StyleBoxFlat_0sw3f")

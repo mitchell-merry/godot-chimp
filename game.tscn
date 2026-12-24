@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dge1yqnk2mrlr"]
+
+[ext_resource type="Script" uid="uid://c1ivecraxp0wu" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="Theme" uid="uid://cjs3vneevqo6x" path="res://panel.tres" id="2_e2o6t"]
+
+[node name="Game" type="Node2D" unique_id=1472556357 node_paths=PackedStringArray("board_node", "time_node", "timer_node", "results_node")]
+script = ExtResource("1_80nbo")
+width = 4
+height = 4
+nums = 10
+board_node = NodePath("Panel/Board")
+time_node = NodePath("Panel/Time")
+timer_node = NodePath("ChimpTimer")
+results_node = NodePath("Panel/Results")
+difficulty = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=394083974]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("2_e2o6t")
+
+[node name="Time" type="Label" parent="Panel" unique_id=996968039]
+z_index = 1
+layout_mode = 0
+offset_left = 22.0
+offset_top = 12.0
+offset_right = 258.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 40
+
+[node name="Board" type="VBoxContainer" parent="Panel" unique_id=203428772]
+clip_contents = true
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Results" type="Control" parent="Panel" unique_id=861875177]
+visible = false
+anchors_preset = 0
+offset_top = 210.0
+offset_right = 40.0
+offset_bottom = 250.0
+
+[node name="GameOverOrWin" type="Label" parent="Panel/Results" unique_id=1208741909]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 80
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="PressR" type="Label" parent="Panel/Results" unique_id=1145630219]
+layout_mode = 0
+offset_top = 114.0
+offset_right = 1152.0
+offset_bottom = 224.0
+theme_override_font_sizes/font_size = 30
+text = "Press R to restart"
+horizontal_alignment = 1
+
+[node name="ChimpTimer" type="Timer" parent="." unique_id=688129874]
+wait_time = 0.5
+
+[connection signal="timeout" from="ChimpTimer" to="." method="_on_chimp_timer_timeout"]

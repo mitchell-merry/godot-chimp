@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ce6mk16kf3ib2"]
+
+[ext_resource type="Script" uid="uid://b4sflihbn6c50" path="res://row.gd" id="1_go4wn"]
+
+[node name="ChimpRow" type="HBoxContainer" unique_id=497504039]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+script = ExtResource("1_go4wn")
