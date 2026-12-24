@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cc515c0j762ug"]
+
+[ext_resource type="Script" uid="uid://sbi7448pcah" path="res://menu.gd" id="1_lti8b"]
+
+[node name="Menu" type="Control" unique_id=2013460628 node_paths=PackedStringArray("main_menu_node", "play_menu_node")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lti8b")
+main_menu_node = NodePath("Panel/MainMenu")
+play_menu_node = NodePath("Panel/PlayMenu")
+
+[node name="Panel" type="Panel" parent="." unique_id=652475346]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="MainMenu" type="Node2D" parent="Panel" unique_id=190693812]
+
+[node name="PlayButton" type="Button" parent="Panel/MainMenu" unique_id=645541603]
+offset_left = 547.0
+offset_top = 290.0
+offset_right = 588.0
+offset_bottom = 321.0
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="Panel/MainMenu" unique_id=1085437363]
+offset_left = 547.0
+offset_top = 326.0
+offset_right = 617.0
+offset_bottom = 357.0
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Panel/MainMenu" unique_id=1600205714]
+offset_left = 547.0
+offset_top = 363.0
+offset_right = 589.0
+offset_bottom = 394.0
+text = "Quit"
+
+[node name="PlayMenu" type="Node2D" parent="Panel" unique_id=766324492]
+visible = false
+
+[node name="PlayButton" type="Button" parent="Panel/PlayMenu" unique_id=1407857566]
+offset_left = 547.0
+offset_top = 290.0
+offset_right = 588.0
+offset_bottom = 321.0
+text = "Play"
+
+[node name="Difficulty" type="Node2D" parent="Panel/PlayMenu" unique_id=1077165822]
+
+[node name="OptionButton" type="OptionButton" parent="Panel/PlayMenu/Difficulty" unique_id=523709032]
+offset_left = 415.0
+offset_top = 346.0
+offset_right = 519.0
+offset_bottom = 377.0
+selected = 0
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "CHIMP"
+popup/item_2/id = 2
+
+[node name="Label" type="Label" parent="Panel/PlayMenu/Difficulty" unique_id=1243900156]
+offset_left = 318.0
+offset_top = 349.0
+offset_right = 388.0
+offset_bottom = 372.0
+text = "Difficulty"
+
+[node name="Width" type="Node2D" parent="Panel/PlayMenu" unique_id=2098596757]
+
+[node name="LineEdit" type="LineEdit" parent="Panel/PlayMenu/Width" unique_id=351012397]
+offset_left = 716.0
+offset_top = 348.0
+offset_right = 784.5
+offset_bottom = 379.0
+text = "8"
+
+[node name="Label" type="Label" parent="Panel/PlayMenu/Width" unique_id=764275388]
+offset_left = 602.0
+offset_top = 351.0
+offset_right = 642.0
+offset_bottom = 374.0
+text = "Board Width"
+
+[node name="Height" type="Node2D" parent="Panel/PlayMenu" unique_id=601338794]
+position = Vector2(0, 38)
+
+[node name="LineEdit" type="LineEdit" parent="Panel/PlayMenu/Height" unique_id=329850498]
+offset_left = 716.0
+offset_top = 348.0
+offset_right = 784.5
+offset_bottom = 379.0
+text = "5"
+
+[node name="Label" type="Label" parent="Panel/PlayMenu/Height" unique_id=1025107190]
+offset_left = 602.0
+offset_top = 351.0
+offset_right = 642.0
+offset_bottom = 374.0
+text = "Board Height"
+
+[node name="Numbers" type="Node2D" parent="Panel/PlayMenu" unique_id=721837262]
+position = Vector2(-287, 39)
+
+[node name="LineEdit" type="LineEdit" parent="Panel/PlayMenu/Numbers" unique_id=1571760888]
+offset_left = 739.0
+offset_top = 348.0
+offset_right = 807.5
+offset_bottom = 379.0
+text = "5"
+
+[node name="Label" type="Label" parent="Panel/PlayMenu/Numbers" unique_id=1703187168]
+offset_left = 602.0
+offset_top = 351.0
+offset_right = 642.0
+offset_bottom = 374.0
+text = "Board Height"
+
+[node name="BackButton" type="Button" parent="Panel/PlayMenu" unique_id=1058544821]
+offset_left = 547.0
+offset_top = 434.0
+offset_right = 592.0
+offset_bottom = 465.0
+text = "Back"
+
+[node name="SettingsMenu" type="Node2D" parent="Panel" unique_id=1673247326]
+
+[node name="Label" type="Label" parent="Panel" unique_id=1624361591]
+layout_mode = 0
+offset_top = 147.0
+offset_right = 1152.0
+offset_bottom = 271.0
+theme_override_font_sizes/font_size = 90
+text = "CHIMP"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Panel/MainMenu/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Panel/PlayMenu/BackButton" to="." method="_back_to_main"]

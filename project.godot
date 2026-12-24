@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CHIMP"
-run/main_scene="uid://dge1yqnk2mrlr"
+run/main_scene="uid://cc515c0j762ug"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
