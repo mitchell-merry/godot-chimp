@@ -5,14 +5,10 @@
 
 [node name="Game" type="Node2D" unique_id=1472556357 node_paths=PackedStringArray("board_node", "time_node", "timer_node", "results_node")]
 script = ExtResource("1_80nbo")
-width = 4
-height = 4
-nums = 10
 board_node = NodePath("Panel/Board")
 time_node = NodePath("Panel/Time")
 timer_node = NodePath("ChimpTimer")
 results_node = NodePath("Panel/Results")
-difficulty = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=394083974]
 offset_right = 1152.0
