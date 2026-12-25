@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cc515c0j762ug"]
 
 [ext_resource type="Script" uid="uid://sbi7448pcah" path="res://menu.gd" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://c82ui2231qu3i" path="res://play_menu.gd" id="2_ouk20"]
 
 [node name="Menu" type="Control" unique_id=2013460628 node_paths=PackedStringArray("main_menu_node", "play_menu_node")]
 layout_mode = 3
@@ -41,8 +42,13 @@ offset_right = 589.0
 offset_bottom = 394.0
 text = "Quit"
 
-[node name="PlayMenu" type="Node2D" parent="Panel" unique_id=766324492]
+[node name="PlayMenu" type="Node2D" parent="Panel" unique_id=766324492 node_paths=PackedStringArray("difficulty_option", "width_option", "height_option", "nums_option")]
 visible = false
+script = ExtResource("2_ouk20")
+difficulty_option = NodePath("Difficulty/OptionButton")
+width_option = NodePath("Width/LineEdit")
+height_option = NodePath("Height/LineEdit")
+nums_option = NodePath("Numbers/LineEdit")
 
 [node name="PlayButton" type="Button" parent="Panel/PlayMenu" unique_id=1407857566]
 offset_left = 547.0
@@ -122,7 +128,7 @@ offset_left = 602.0
 offset_top = 351.0
 offset_right = 642.0
 offset_bottom = 374.0
-text = "Board Height"
+text = "Numbers"
 
 [node name="BackButton" type="Button" parent="Panel/PlayMenu" unique_id=1058544821]
 offset_left = 547.0
@@ -143,4 +149,5 @@ text = "CHIMP"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="Panel/MainMenu/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Panel/PlayMenu/PlayButton" to="Panel/PlayMenu" method="_on_play_button_pressed"]
 [connection signal="pressed" from="Panel/PlayMenu/BackButton" to="." method="_back_to_main"]

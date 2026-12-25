@@ -1,5 +1,7 @@
 extends Node2D
 
+class_name Game
+
 @export var width: int
 @export var height: int
 @export var nums: int
@@ -8,6 +10,8 @@ extends Node2D
 @export var time_node: Label
 @export var timer_node: Timer
 @export var results_node: Control
+
+var main_menu_scene = preload("res://menu.tscn")
 
 var row_scene = preload("res://row.tscn")
 var button_scene = preload("res://chimp_button.tscn")
@@ -23,6 +27,7 @@ var total_time: float = 0
 
 enum GameState { BEFORE_CLICK, PLAYING, GAME_OVER, GAME_WIN }
 var game_state = GameState.BEFORE_CLICK
+
 
 enum Difficulty { EASY, MEDIUM, CHIMP }
 @export var difficulty: Difficulty = Difficulty.EASY
@@ -40,20 +45,20 @@ func hide_all_buttons():
 		button.theme = button_hidden
 	
 
-func button_pressed(button_pressed: ChimpButton, value: int):
-	if button_pressed.clicked:
+func button_pressed(pressed_button: ChimpButton, value: int):
+	if pressed_button.clicked:
 		print("a button that was already pressed was pressed %d" % [value])
 		return
 	
 	print("a button was pressed %d" % [value])
-	button_pressed.clicked = true
+	pressed_button.clicked = true
 	
 	if game_state == GameState.GAME_OVER || game_state == GameState.GAME_WIN:
 		return
 	
 	if value != next_button:
-		button_pressed.theme = button_misclicked
-		button_pressed.show_value()
+		pressed_button.theme = button_misclicked
+		pressed_button.show_value()
 			
 		for button in all_buttons:
 			if not button.clicked:
@@ -66,8 +71,8 @@ func button_pressed(button_pressed: ChimpButton, value: int):
 		game_state = GameState.PLAYING
 		hide_all_buttons()
 	
-	button_pressed.add_theme_color_override("color", Color.RED)
-	button_pressed.theme = button_showing
+	pressed_button.add_theme_color_override("color", Color.RED)
+	pressed_button.theme = button_showing
 	
 	if next_button == nums:        
 		game_win()
@@ -75,9 +80,15 @@ func button_pressed(button_pressed: ChimpButton, value: int):
 	
 	next_button += 1
 
+func back_to_menu() -> void:
+	get_tree().change_scene_to_file("res://menu.tscn")
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart"):
 		restart()
+		
+	if event.is_action_pressed("back_to_menu"):
+		back_to_menu()
 
 func init_game() -> void:
 	game_state = GameState.BEFORE_CLICK
